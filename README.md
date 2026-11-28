@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/pg013c/pg-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/pg013c/pg-toolkit/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/pg013c/pg-toolkit)](https://github.com/pg013c/pg-toolkit/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-My Claude Code toolkit: the skills, agent and hooks I carry from project to project. It packages one way of working with a coding agent: the agent proposes and builds, the human approves at the spec, the plan, the review triage and the merge, and every behaviour change lands test-first, visible in git history.
+My Claude Code toolkit, split into family plugins you install separately: the skills, agents and hooks I carry from project to project. It packages one way of working with a coding agent: the agent proposes and builds, the human approves at the spec, the plan, the review triage and the merge, and every behaviour change lands test-first, visible in git history.
 
 ## Requirements
 
@@ -12,23 +12,27 @@ My Claude Code toolkit: the skills, agent and hooks I carry from project to proj
 
 ## Install
 
+The toolkit is a marketplace of seven plugins, one per family (see [Commands](#commands)). Install only the families you use; each works on its own, and a skill offers a command of another family only when that family is installed. The workflow below needs `pg-dev`.
+
 From GitHub:
 
 ```bash
 claude plugin marketplace add pg013c/pg-toolkit
-claude plugin install pg@pg-toolkit
+claude plugin install pg-dev@pg-toolkit
 ```
 
-From a local clone. The plugin is read straight from the folder, so edits apply in the next new session:
+Then any of `pg`, `pg-idea`, `pg-sales`, `pg-comms`, `pg-notes` and `pg-content` the same way, for example `claude plugin install pg-idea@pg-toolkit`. To keep a family to some projects only, turn it on in that project's `.claude/settings.json` under `enabledPlugins` instead of everywhere.
+
+From a local clone. The plugins are read straight from the folder, so edits apply in the next new session:
 
 ```bash
 claude plugin marketplace add <path to your clone>
-claude plugin install pg@pg-toolkit
+claude plugin install pg-dev@pg-toolkit
 ```
 
-Check it: `claude plugin details pg@pg-toolkit` lists 45 skills, 2 agents and 2 hooks.
+Check it: `claude plugin details pg-dev@pg-toolkit` lists 21 skills, 2 agents and 2 hooks.
 
-Update an install from GitHub: `claude plugin marketplace update pg-toolkit`, then `claude plugin update pg@pg-toolkit`. Remove: `claude plugin uninstall pg@pg-toolkit`.
+Update an install from GitHub: `claude plugin marketplace update pg-toolkit`, then `claude plugin update <plugin>@pg-toolkit` for each installed plugin. Remove: `claude plugin uninstall <plugin>@pg-toolkit`. All plugins share one version.
 
 ## Quick start
 
@@ -82,6 +86,10 @@ The skills run the project's **check command** from `CLAUDE.md` (for example `ma
 
 ## Commands
 
+### `pg-dev`
+
+Development: the spec-first, test-first workflow, audits, evals, release and deploy. Also holds the agents and the hooks.
+
 | Command | What it does |
 |---|---|
 | `/pg-dev:init` | Sets up a repository: `.pg/`, workflow, backlog, ADR and feature templates, baseline standards, the check command in `CLAUDE.md`. `--minimal` for a time-boxed task. |
@@ -95,8 +103,6 @@ The skills run the project's **check command** from `CLAUDE.md` (for example `ma
 | `/pg-dev:adr` | A numbered architecture decision record. |
 | `/pg-dev:adr-recover` | Recovers the decisions an existing codebase already made from its code, configuration, dependencies and history, proposes them with evidence and certainty, and writes the ones you pick as ADRs marked as recorded after the fact. |
 | `/pg-dev:onboard` | First look at a project you take over: reads the code, docs and git history without running anything and reports in chat how it understands the project, how to run it, the state of the repository, what is missing before work can start (security red flags, data-destroying scripts, docs drift, dependency health, tests and CI), decisions, questions for the previous owners and a readiness percentage. Offers to draft `README.md` and `CLAUDE.md` only when they are missing. Read-only. |
-| `/pg:new-command` | Adds one or more `/pg:*` commands to this toolkit from a description of what each should do, then commits on a branch and opens a pull request to `main`. |
-| `/pg-comms:slack-triage` | Reads the Slack messages an instruction points at and writes a sectioned report in chat, one section per item: topic, quoted fragment, the concrete problem, first analysis and the action for you. Read-only. |
 | `/pg-dev:audit-branch` | Audits one branch against a base before merging: security, error handling and logs, compliance, architecture with build and tests run, and merge risks. Writes a report in chat with a merge-readiness percentage, risk per area and what to fix. Read-only. |
 | `/pg-dev:audit` | Audits the whole repository in one area or all: security, ai, privacy, architecture, dead-code, performance, accessibility. Every finding verified, with an id, severity, location, rule, evidence, fix and size, ready to become a backlog item. Read-only; `--save` writes the report to `docs/audits/`. |
 | `/pg-dev:refactor` | Restructures code without changing behaviour, from one `/pg-dev:audit` finding, a backlog entry or a named scope: characterization tests pin the current behaviour first, then small `refactor(...)` commits with the tests locked and the checks run after each. Stops when behaviour, a test or an ADR would change. |
@@ -104,35 +110,79 @@ The skills run the project's **check command** from `CLAUDE.md` (for example `ma
 | `/pg-dev:release-gate` | Unattended gate for CI: checks the changes against a base and writes a FAIL, WARN or PASS verdict as `gate.json` plus a markdown summary for a pull-request comment. Never asks, never posts. |
 | `/pg-dev:eval-run` | Runs the project's evaluation suite for model behaviour, compares each metric with its target and the last baseline, explains regressions through the `pg-dev:eval-analyst` agent and records the run. |
 | `/pg-dev:report` | A report for a reader who does not read code, grounded in the code, docs and history, in plain language, with every claim tied to an entry in a separate evidence file a developer can check. |
-| `/pg-content:deck` | A presentation in two approved steps: an outline slide by slide with speaker notes, then one self-contained HTML file that works offline, moves with the keyboard, shows notes and prints to PDF. |
-| `/pg-content:workshop` | Designs a workshop or training: outcomes, pre-survey, timed agenda, hands-on exercises on participants' own tasks, facilitator guide, feedback survey with a recommendation score and a follow-up plan. |
-| `/pg-content:design-system` | Designs a design system and every screen in approved stages: style-tile directions, a sitemap, tokens for light and dark themes and components, desktop and mobile mockups with their states, a visual check, and a developer handoff; `--update` applies comments. |
-| `/pg:mock-interview` | Practise a job interview with the assistant as a recruiter, manager, tech lead or CTO, one question at a time with real follow-ups, then a report with a readiness percentage and better answers built from your own facts. `--talk` rehearses a presentation and its Q&A. |
-| `/pg-notes:save-note` | Saves an idea, analysis or artifact from the conversation into your notes repository: right folder, dated name, frontmatter, self-contained, confidential details rewritten out; commits and pushes. |
-| `/pg-notes:project-docs` | Keeps a private archive of a client project's shared materials in a local git repository with no remote: `init` writes an index of sources, people, dates and repos; `snapshot` exports each shared document to markdown; `refresh` re-reads them since the stored revision, commits what changed and reports it per document, optionally with new Slack messages. Never pushes or sends. |
-| `/pg-notes:inbox-tidy` | Sorts the notes repository's inbox: proposes a folder, name and frontmatter per item, flags confidential items with whether they were already pushed, and applies only the approved plan. |
-| `/pg-comms:draft-reply` | Drafts a reply to a message or thread after reading it, in the right voice (first person and unsigned when you send it), and sends it only after you approve the exact text. |
-| `/pg-comms:inbox-loop` | Works through an inbox with you: one list of everything waiting, then one item at a time with a reminder, a recommendation and a draft; records each outcome in a tracker. Never sends anything itself. |
-| `/pg-notes:progress` | Writes a short progress note at the end of a session into `docs/progress/`: done, decided, open, next, each linked to commits and files. |
 | `/pg-dev:cleanup` | Lists stale local branches and worktrees with what would be lost, and deletes only what you approve, printing how to restore each branch. |
+| `/pg-dev:build` | Builds a whole PRD (`--autopilot` answers the gates itself, recording every decision): splits it into features, then takes each one through spec, plan, tdd, review and ship, every stage in its own Sonnet subagent. You approve the split, each spec, each plan and each review triage; pushing waits for your yes. |
+| `/pg-dev:deploy` | Deploys the project by a recipe in `docs/deploy.md`: `init` works it out from the project's files and writes it after your yes, `apply` runs preflight, shows the plan and after your yes builds, ships, migrates, clears caches and verifies, asking again before irreversible steps; `add-step` extends the recipe. |
+
+### `pg-idea`
+
+Ideas before anything is built.
+
+| Command | What it does |
+|---|---|
 | `/pg-idea:idea-note` | Turns a raw idea, often one sentence, into a structured half-page note (problem, how it works, value, risks, first step, tags), shows it in chat and saves it into your notes repository after your yes. |
 | `/pg-idea:ideate` | Talks an idea for an app, a game or a tool through before anything is built: a report in chat with how the assistant understands it, strengths, weaknesses, gaps, ways to build it, directions to grow and extra features, refined in later rounds. Writes nothing. |
 | `/pg-idea:brainstorm` | Generates as many ideas as possible around yours: features, variants, related products, directions to grow, markets, ways to earn and wild cards, from several subagents with different creative lenses, merged into numbered clusters in chat. Later rounds give more, expand or combine ideas. Writes nothing. |
 | `/pg-idea:problem-to-app` | Starts from a problem or an area of life and proposes three products that could solve it, each in a different form (mobile, web, AI assistant, bot and more), with users, MVP, how it earns, competitors and risk, plus a recommended pick. Later rounds give more, expand one or save it with `/pg-idea:idea-note`. Writes nothing. |
+| `/pg-idea:prd` | Turns an idea, and any notes, code or old documents about it, into a build-ready PRD/BRD for a coding agent through an iterative interview: checks six areas, points out bottlenecks, proposes options with a recommendation and ends every reply with a readiness percentage. On your command writes the document in one markdown block. Writes nothing without your yes. |
+
+### `pg-sales`
+
+Prospecting for your own services or products, in four chained steps.
+
+| Command | What it does |
+|---|---|
 | `/pg-sales:offer` | First of four prospecting steps: reads the website of your own service or product (or a description) and writes `offer.md` with what is sold, the value in the buyer's words, proof, weak spots of the page, pricing hints and two or three ICP hypotheses. Proposes `/pg-sales:icp`. Sends nothing. |
 | `/pg-sales:icp` | Second prospecting step: picks one segment from `offer.md` with you and writes `icp.md` with the company profile, decision maker and problem, buying signals, exclusions, the recommended channel and a legal risk table per country and channel (not legal advice). Proposes `/pg-sales:leads`. |
 | `/pg-sales:leads` | Third prospecting step: finds companies with a buying signal, then the right person, in public sources only (no scraping, no paid data), and writes `leads.md` with sourced signals and contacts, a fit score and a risk flag, skipping suppressed and earlier leads. `--count`, `--channel`. Proposes `/pg-sales:outreach`. |
 | `/pg-sales:outreach` | Last prospecting step: writes a connection note, a first message without an offer and one follow-up per lead from `leads.md`, in the lead's language, plus a manual sending checklist. Never sends anything. |
-| `/pg-dev:build` | Builds a whole PRD (`--autopilot` answers the gates itself, recording every decision): splits it into features, then takes each one through spec, plan, tdd, review and ship, every stage in its own Sonnet subagent. You approve the split, each spec, each plan and each review triage; pushing waits for your yes. |
-| `/pg-idea:prd` | Turns an idea, and any notes, code or old documents about it, into a build-ready PRD/BRD for a coding agent through an iterative interview: checks six areas, points out bottlenecks, proposes options with a recommendation and ends every reply with a readiness percentage. On your command writes the document in one markdown block. Writes nothing without your yes. |
+
+### `pg-comms`
+
+Messages with people: triage, replies, inbox.
+
+| Command | What it does |
+|---|---|
+| `/pg-comms:slack-triage` | Reads the Slack messages an instruction points at and writes a sectioned report in chat, one section per item: topic, quoted fragment, the concrete problem, first analysis and the action for you. Read-only. |
+| `/pg-comms:draft-reply` | Drafts a reply to a message or thread after reading it, in the right voice (first person and unsigned when you send it), and sends it only after you approve the exact text. |
+| `/pg-comms:inbox-loop` | Works through an inbox with you: one list of everything waiting, then one item at a time with a reminder, a recommendation and a draft; records each outcome in a tracker. Never sends anything itself. |
+
+### `pg-notes`
+
+Your notes repository and private archives.
+
+| Command | What it does |
+|---|---|
+| `/pg-notes:save-note` | Saves an idea, analysis or artifact from the conversation into your notes repository: right folder, dated name, frontmatter, self-contained, confidential details rewritten out; commits and pushes. |
+| `/pg-notes:project-docs` | Keeps a private archive of a client project's shared materials in a local git repository with no remote: `init` writes an index of sources, people, dates and repos; `snapshot` exports each shared document to markdown; `refresh` re-reads them since the stored revision, commits what changed and reports it per document, optionally with new Slack messages. Never pushes or sends. |
+| `/pg-notes:inbox-tidy` | Sorts the notes repository's inbox: proposes a folder, name and frontmatter per item, flags confidential items with whether they were already pushed, and applies only the approved plan. |
+| `/pg-notes:progress` | Writes a short progress note at the end of a session into `docs/progress/`: done, decided, open, next, each linked to commits and files. |
+
+### `pg-content`
+
+Material for an audience.
+
+| Command | What it does |
+|---|---|
+| `/pg-content:deck` | A presentation in two approved steps: an outline slide by slide with speaker notes, then one self-contained HTML file that works offline, moves with the keyboard, shows notes and prints to PDF. |
+| `/pg-content:workshop` | Designs a workshop or training: outcomes, pre-survey, timed agenda, hands-on exercises on participants' own tasks, facilitator guide, feedback survey with a recommendation score and a follow-up plan. |
+| `/pg-content:design-system` | Designs a design system and every screen in approved stages: style-tile directions, a sitemap, tokens for light and dark themes and components, desktop and mobile mockups with their states, a visual check, and a developer handoff; `--update` applies comments. |
+
+### `pg`
+
+General commands that fit no family, and the command that extends this toolkit.
+
+| Command | What it does |
+|---|---|
+| `/pg:new-command` | Adds one or more commands to this toolkit, in the family they belong to, from a description of what each should do, then commits on a branch and opens a pull request to `main`. |
+| `/pg:mock-interview` | Practise a job interview with the assistant as a recruiter, manager, tech lead or CTO, one question at a time with real follow-ups, then a report with a readiness percentage and better answers built from your own facts. `--talk` rehearses a presentation and its Q&A. |
 | `/pg:improve-prompt` | Rewrites a prompt as a prompt engineer so a model understands it without guessing: goal, context, structure, constraints, output format and definition of done. Returns the improved prompt in one copyable block with what changed and why, refined in later rounds. Writes nothing. |
 | `/pg:discuss` | Talks a task through before doing it: how it understands the task, two or three approaches with pros and cons, a recommendation, risks and questions, grounded read-only in the repository. Continued round by round, ends with a summary of what was agreed. No code, files or artifacts. |
 | `/pg:analyze-doc` | Analyses any document, file, page, message or pasted text against its purpose: the purpose with certainty and clarity scores, how far it achieves it as a percentage, what is valuable, inconsistencies, and suggestions to reach 100%, each in its own section of a report in chat. Read-only. |
-| `/pg-dev:deploy` | Deploys the project by a recipe in `docs/deploy.md`: `init` works it out from the project's files and writes it after your yes, `apply` runs preflight, shows the plan and after your yes builds, ships, migrates, clears caches and verifies, asking again before irreversible steps; `add-step` extends the recipe. |
 
 ## Hooks
 
-All act only in a repository with a `.pg/` directory.
+They come with `pg-dev` and act only in a repository with a `.pg/` directory.
 
 - **tdd-guard** (before edits): while `.pg/state/tdd-phase` says `green`, test files are read-only, so the code commit cannot quietly change the tests it must pass. `/pg-dev:tdd` and `/pg-dev:quick` set and clear the phase. Test paths: defaults for common stacks (`tests/`, `__tests__/`, `*.test.*`, `*.spec.*`, `*_test.go`, `test_*.py`, `*Test.java`, ...; full list in `plugins/pg-dev/hooks/lib/test-paths.sh`), or `.pg/test-paths`, one glob per line, where `*` also matches `/`. If a session gets stuck in green, `rm .pg/state/tdd-phase` unlocks it.
 - **git-guard** (before shell commands): refuses force pushes, pushes to the main branch (`main` or `master`, named or as the current branch) and `gh pr merge`, so the human stays the one who merges. A line in `.pg/allow` lifts a rule for that repository: `force-push`, `push-main`, `merge` (for example `push-main` in a solo repository that works on main).
@@ -150,7 +200,7 @@ All act only in a repository with a `.pg/` directory.
 scripts/check.sh
 ```
 
-Runs the hook tests, JSON and frontmatter checks, `shellcheck` and `claude plugin validate` when installed; CI runs the same. Hook changes are test-first, and nothing is copied from employer or client material; see [CLAUDE.md](CLAUDE.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md); how to contribute and release is in [CONTRIBUTING.md](CONTRIBUTING.md).
+Runs the hook tests, JSON, frontmatter and family checks, `shellcheck` and `claude plugin validate` when installed; CI runs the same. Hook changes are test-first, and nothing is copied from employer or client material; see [CLAUDE.md](CLAUDE.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md); how to contribute and release is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
