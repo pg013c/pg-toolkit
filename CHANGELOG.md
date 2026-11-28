@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.23.0 (2026-11-28)
+
 - pg-dev: `/pg-dev:init` run again in a project set up before 0.22.0 lists the old `/pg:<name>` commands left in the docs it copied (workflow, standards, templates, the `pg workflow` section of `CLAUDE.md`) and, after your yes, renames them to the family names; feature history, ADRs and reports stay as written.
 
 ## 0.22.0 (2026-11-28)
