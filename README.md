@@ -42,7 +42,55 @@ In the repository you work on, start Claude Code and run:
 2. A feature: `/pg-dev:spec <what it should do>` → approve → `/pg-dev:plan F-01` → approve → `/pg-dev:tdd F-01` once per step → `/pg-dev:review F-01` → decide each finding → `/pg-dev:tdd F-01 <finding>` for each `fix` → `/pg-dev:ship F-01`.
 3. A small fix or chore: `/pg-dev:quick <what to change>`. If it is not small, it says so and suggests `/pg-dev:spec`.
 
-The human approves at four points: the spec, the plan, the review triage and the merge. Skills commit their own work after each approval; pushing and opening a pull request always waits for an explicit yes, and nothing is ever merged by the agent.
+The human approves at four points: the spec, the plan, the review triage and the merge (see [Workflow](#workflow)). Skills commit their own work after each approval; pushing and opening a pull request always waits for an explicit yes, and nothing is ever merged by the agent.
+
+## Workflow
+
+The `pg-dev` workflow takes one feature from an idea to a pull request. The agent writes the spec, the plan, the tests and the code, and commits its own work. The human steps in at four gates: approving the spec, approving the plan, deciding each review finding, and merging. Each stage leaves a file or commits in the repository, so the next stage, a reviewer or a new session starts from what is written down, not from the chat.
+
+```mermaid
+flowchart TD
+    init["/pg-dev:init<br/>once per repository"] --> spec
+    spec["/pg-dev:spec<br/>spec.md: scope and acceptance criteria"] --> g1{{"Human: approve the spec"}}
+    g1 -- changes --> spec
+    g1 -- approved --> research
+    research["/pg-dev:research<br/>optional, for unfamiliar code"] -.-> plan
+    g1 -- approved --> plan
+    plan["/pg-dev:plan<br/>plan.md: red/green steps"] --> g2{{"Human: approve the plan"}}
+    g2 -- changes --> plan
+    g2 -- approved --> red
+    subgraph tdd ["/pg-dev:tdd, once per plan step"]
+        red["Red: failing tests<br/>commit test(...)"] --> green["Green: code that passes, tests locked<br/>commit feat(...)"]
+    end
+    green -- next step --> red
+    green -- last step --> review
+    review["/pg-dev:review<br/>fresh-context reviewer, review.md"] --> g3{{"Human: decide each finding"}}
+    g3 -- fix --> fixstep["/pg-dev:tdd F-xx finding<br/>red/green pair per finding"]
+    fixstep --> g3
+    g3 -- "all decided" --> ship
+    ship["/pg-dev:ship<br/>prove criteria, update docs, open the PR"] --> g4{{"Human: merge"}}
+```
+
+| Stage | Command | What happens | Leaves behind | Backlog status |
+|---|---|---|---|---|
+| Set up | `/pg-dev:init` | Adds `.pg/`, the workflow docs, standards and the check command to `CLAUDE.md`. Asks before creating anything. | `.pg/`, `docs/`, a `CLAUDE.md` section | |
+| Spec | `/pg-dev:spec <what>` | Reads the backlog, ADRs and code, drafts the spec, asks at most five questions with recommended answers, writes acceptance criteria as Given / When / Then. Creates the branch `feat/F-xx-<name>`. | `spec.md`, commit `docs(F-xx): add spec` | `todo` → `spec` |
+| Research (optional) | `/pg-dev:research F-xx` | Read-only look at the area the feature touches: what exists, what to reuse, what is risky, with file references. | `research.md` | |
+| Plan | `/pg-dev:plan F-xx` | Designs against the standards and ADRs, splits the work into steps of 15 to 60 minutes, each naming its tests first, and maps every acceptance criterion to a step. | `plan.md`, commit `docs(F-xx): add plan` | `spec` → `building` |
+| Build | `/pg-dev:tdd F-xx`, once per step | Red: writes the tests, shows them failing, commits. Green: writes the smallest code that passes, runs the check command, commits. The `tdd-guard` hook keeps test files read-only during green. | a `test(...)` and a `feat(...)` commit per step | |
+| Review | `/pg-dev:review F-xx` | Runs the check command, then the `pg-dev:reviewer` agent reads only the diff, spec, plan and standards, never the conversation that built it. Every finding is verified before it is written down. | `review.md`, commit `docs(F-xx): add review` | `building` → `review` |
+| Triage | you | For each finding: `fix`, `backlog` or `reject: <reason>`. Each `fix` goes through `/pg-dev:tdd F-xx <finding>`. | decisions in `review.md`, a red/green pair per fix | |
+| Ship | `/pg-dev:ship F-xx` | Runs each acceptance criterion's test and notes it next to the criterion, checks every finding is decided, updates README, architecture docs, ADR index and backlog, then asks before pushing and opening the PR. Without a remote, writes `SUBMISSION.md`. | the pull request | `review` → `done` |
+| Merge | you | The agent never merges; `git-guard` refuses `gh pr merge` and pushes to the main branch. | | |
+
+**Why test first, in two commits.** The failing test is committed before the code, so the history shows what was specified before it was built, and the code commit cannot quietly loosen the test it has to pass. A test that turns out wrong is fixed in its own `test(...)` commit that says why. The full log of one feature is in [`examples/`](examples/README.md).
+
+**Other paths:**
+- **A small fix or chore:** `/pg-dev:quick <what>` skips the spec and plan. Branch, red/green when behaviour changes, check, commit. If the change turns out bigger, it stops and suggests `/pg-dev:spec`.
+- **A hard-to-reverse decision** (a new dependency, service or protocol, a changed standard): `/pg-dev:adr` before the code that depends on it.
+- **A change to a prompt, tool schema, retrieval or model:** `/pg-dev:eval-run F-xx` before the review.
+- **A whole PRD:** `/pg-dev:build` splits it into features and takes each one through spec, plan, tdd, review and ship, still stopping at your gates (or answering them itself with `--autopilot`, recording every decision).
+- **Before merging someone else's work:** `/pg-dev:audit-branch` or `/pg-dev:pr-review`; in CI, `/pg-dev:release-gate`.
 
 ## Example
 

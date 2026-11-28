@@ -19,7 +19,7 @@ Small fixes and chores skip the spec and plan: `/pg-dev:quick <what>`. Unfamilia
 
 Every behaviour change is two commits: `test(scope): ...` with failing tests, then `feat(scope): ...` or `fix(scope): ...` with the code that makes them pass. The code commit does not touch tests; the `tdd-guard` hook enforces it while `.pg/state/tdd-phase` says `green`. A wrong test is fixed in its own `test(...)` commit that says why.
 
-Which paths are tests: the defaults in the `pg` plugin, or `.pg/test-paths` when present (one glob per line).
+Which paths are tests: the defaults in the `pg-dev` plugin, or `.pg/test-paths` when present (one glob per line).
 
 ## 3. Commits
 
