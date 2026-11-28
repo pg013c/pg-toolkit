@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `/pg:offer`: reads the website or description of your own offer and writes `offer.md` with its value, proof, weak spots, pricing hints and ICP hypotheses; the first of four chained prospecting commands.
+- `/pg:icp`: picks one target segment from `offer.md` and writes `icp.md` with profile, signals, exclusions, channel and legal risk per country and channel.
 
 ## 0.20.0 (2026-11-27)
 
