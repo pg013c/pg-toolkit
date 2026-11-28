@@ -9,7 +9,7 @@
 - pg-dev: the README explains the workflow from spec to ship, with a diagram, a table of what each stage does and leaves behind, and the other paths (quick, ADR, evals, a whole PRD).
 - pg: `/pg:new-command` picks the family for each new command by the Families rules in `CLAUDE.md`, puts it in `pg` when none fits, and proposes a new family (a new plugin) only when at least three commands share it and you say yes.
 
-After updating: run `claude plugin marketplace update pg-toolkit`, then install the families you use, for example `claude plugin install pg-dev@pg-toolkit` (needed for the workflow, the hooks and `.pg/` projects); `pg` alone now holds only the general commands. Replace `/pg:<name>` with `/<family>:<name>` wherever you call commands by name: your `CLAUDE.md` files, scheduled tasks, scripts and notes. Projects set up with `/pg:init` need no change.
+After updating: run `claude plugin marketplace update pg-toolkit`, then install the families you use, for example `claude plugin install pg-dev@pg-toolkit` (needed for the workflow, the hooks and `.pg/` projects); `pg` alone now holds only the general commands. Replace `/pg:<name>` with `/<family>:<name>` wherever you call commands by name: your `CLAUDE.md` files, scheduled tasks, scripts and notes. Projects set up with `/pg:init` keep the old names in the files it copied: replace them in `docs/workflow.md`, `docs/standards/general.md`, `docs/features/_templates/review.md` and any `CLAUDE.md` line that names a command; the `.pg/` marker and the hooks need no change, and feature history can stay as written.
 
 ## 0.21.0 (2026-11-28)
 
