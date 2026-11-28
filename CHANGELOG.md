@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `/pg:offer`: reads the website or description of your own offer and writes `offer.md` with its value, proof, weak spots, pricing hints and ICP hypotheses; the first of four chained prospecting commands.
+
 ## 0.20.0 (2026-11-27)
 
 - `/pg:design-system`: a design system and desktop and mobile mockups of every page, built in approved stages (directions, sitemap, system, screens), checked visually and handed off as CSS, Tailwind and JSON tokens with component specs; `--update` applies comments to an earlier result.
