@@ -8,13 +8,13 @@ An invented feature in an invented project, a small web API with email-and-passw
 
 | Step | Command | What happened | Human |
 |---|---|---|---|
-| Spec | `/pg:spec limit failed logins` | Five questions (window, threshold, what the client sees, unlock, logging), then the spec with four acceptance criteria. | approved after changing the threshold from 3 to 5 |
-| Research | `/pg:research F-03` | Found the login handler, the existing in-memory cache with TTL, and that error responses already go through one helper. | |
-| Plan | `/pg:plan F-03` | Three steps, each naming its tests first; every criterion mapped to a step. | approved |
-| Build | `/pg:tdd F-03` ×3 | Six commits: `test(auth)` then `feat(auth)` per step. In step 2 the agent tried to loosen an assertion during green; `tdd-guard` refused the edit and it fixed the code instead. | |
-| Review | `/pg:review F-03` | The `pg:reviewer` agent, with no access to the conversation, returned four findings; one was dropped as unconfirmed. | decided each finding |
-| Fix | `/pg:tdd F-03 R1` | One red/green pair for the major finding. | |
-| Ship | `/pg:ship F-03` | Every criterion proven by a named test, docs updated, pull request opened after a yes. | merged |
+| Spec | `/pg-dev:spec limit failed logins` | Five questions (window, threshold, what the client sees, unlock, logging), then the spec with four acceptance criteria. | approved after changing the threshold from 3 to 5 |
+| Research | `/pg-dev:research F-03` | Found the login handler, the existing in-memory cache with TTL, and that error responses already go through one helper. | |
+| Plan | `/pg-dev:plan F-03` | Three steps, each naming its tests first; every criterion mapped to a step. | approved |
+| Build | `/pg-dev:tdd F-03` ×3 | Six commits: `test(auth)` then `feat(auth)` per step. In step 2 the agent tried to loosen an assertion during green; `tdd-guard` refused the edit and it fixed the code instead. | |
+| Review | `/pg-dev:review F-03` | The `pg-dev:reviewer` agent, with no access to the conversation, returned four findings; one was dropped as unconfirmed. | decided each finding |
+| Fix | `/pg-dev:tdd F-03 R1` | One red/green pair for the major finding. | |
+| Ship | `/pg-dev:ship F-03` | Every criterion proven by a named test, docs updated, pull request opened after a yes. | merged |
 
 ## The history it leaves
 

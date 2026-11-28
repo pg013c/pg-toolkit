@@ -9,8 +9,50 @@
   "plugins": [
     {
       "name": "pg",
-      "description": "Spec-first, test-first workflow for coding agents (spec, plan, red/green TDD, independent review, ship), plus audits, evals, a CI release gate, reports, decks, workshops and guard hooks.",
+      "description": "General commands that fit no family: talk a task through, analyse a document, improve a prompt, rehearse an interview, add a command to this toolkit.",
       "source": "./plugins/pg",
+      "category": "workflow",
+      "homepage": "https://github.com/pg013c/pg-toolkit"
+    },
+    {
+      "name": "pg-dev",
+      "description": "Spec-first, test-first workflow for coding agents (spec, plan, red/green TDD, independent review, ship), plus audits, evals, a CI release gate, deploys, reports and guard hooks.",
+      "source": "./plugins/pg-dev",
+      "category": "workflow",
+      "homepage": "https://github.com/pg013c/pg-toolkit"
+    },
+    {
+      "name": "pg-idea",
+      "description": "Think ideas through before anything is built: critique, brainstorm, products from a problem, a build-ready PRD and idea notes.",
+      "source": "./plugins/pg-idea",
+      "category": "workflow",
+      "homepage": "https://github.com/pg013c/pg-toolkit"
+    },
+    {
+      "name": "pg-sales",
+      "description": "Prospecting for your own services or products in four steps: offer, ideal customer profile, leads with buying signals, outreach messages.",
+      "source": "./plugins/pg-sales",
+      "category": "workflow",
+      "homepage": "https://github.com/pg013c/pg-toolkit"
+    },
+    {
+      "name": "pg-comms",
+      "description": "Messages with people: triage Slack threads, draft replies and work through an inbox one item at a time.",
+      "source": "./plugins/pg-comms",
+      "category": "workflow",
+      "homepage": "https://github.com/pg013c/pg-toolkit"
+    },
+    {
+      "name": "pg-notes",
+      "description": "A personal notes repository: save notes from a conversation, sort its inbox, write progress notes and keep a project archive.",
+      "source": "./plugins/pg-notes",
+      "category": "workflow",
+      "homepage": "https://github.com/pg013c/pg-toolkit"
+    },
+    {
+      "name": "pg-content",
+      "description": "Material for an audience: presentations, workshops and a brand design system with screen mockups.",
+      "source": "./plugins/pg-content",
       "category": "workflow",
       "homepage": "https://github.com/pg013c/pg-toolkit"
     }

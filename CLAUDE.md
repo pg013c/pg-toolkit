@@ -5,7 +5,7 @@ A Claude Code marketplace with one plugin, `pg`: skills, an agent and hooks for 
 ## Layout
 
 - `.claude-plugin/marketplace.json`: the marketplace (`pg-toolkit`).
-- `plugins/pg/`: the plugin. `skills/<name>/SKILL.md` is invoked as `/pg:<name>`; `agents/`, `hooks/` (`hooks.json` plus scripts), `templates/` (files `/pg:init` copies into a project).
+- `plugins/pg/`: the plugin. `skills/<name>/SKILL.md` is invoked as `/pg:<name>`; `agents/`, `hooks/` (`hooks.json` plus scripts), `templates/` (files `/pg-dev:init` copies into a project).
 - `tests/`: shell tests for the hooks. `scripts/check.sh` runs every check CI runs; `scripts/release.sh` prepares and publishes releases.
 - `examples/`: an invented feature walked through the workflow, for readers of the README.
 

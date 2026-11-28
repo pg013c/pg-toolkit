@@ -1,0 +1,15 @@
+{
+  "name": "pg-notes",
+  "version": "0.21.0",
+  "description": "A personal notes repository: save notes from a conversation, sort its inbox, write progress notes and keep a project archive.",
+  "author": {
+    "name": "Przemysław Golec"
+  },
+  "homepage": "https://github.com/pg013c/pg-toolkit",
+  "repository": "https://github.com/pg013c/pg-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "notes",
+    "knowledge"
+  ]
+}

@@ -5,7 +5,7 @@
 
 ## Research
 
-Summary of the research note `/pg:research F-03` wrote (not included in this example):
+Summary of the research note `/pg-dev:research F-03` wrote (not included in this example):
 
 - Login is handled in `src/auth/login.ts`; it checks the password with `verifyPassword` and answers through `sendError` in `src/http/errors.ts`, which already supports extra headers.
 - `src/cache/ttl-cache.ts` is an in-memory cache with expiry and a fake clock for tests; it fits the counters.

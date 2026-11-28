@@ -1,0 +1,16 @@
+{
+  "name": "pg-sales",
+  "version": "0.21.0",
+  "description": "Prospecting for your own services or products in four steps: offer, ideal customer profile, leads with buying signals, outreach messages.",
+  "author": {
+    "name": "Przemysław Golec"
+  },
+  "homepage": "https://github.com/pg013c/pg-toolkit",
+  "repository": "https://github.com/pg013c/pg-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "sales",
+    "prospecting",
+    "outreach"
+  ]
+}
