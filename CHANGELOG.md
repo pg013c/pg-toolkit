@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.23.0 (2026-11-28)
+
+- pg-dev: `/pg-dev:init` run again in a project set up before 0.22.0 lists the old `/pg:<name>` commands left in the docs it copied (workflow, standards, templates, the `pg workflow` section of `CLAUDE.md`) and, after your yes, renames them to the family names; feature history, ADRs and reports stay as written.
+
 ## 0.22.0 (2026-11-28)
 
 - All plugins: the single `pg` plugin is split into seven family plugins you install separately: `pg-dev` (the spec-first workflow, audits, evals, release, deploy, plus the agents, hooks and templates), `pg-idea`, `pg-sales`, `pg-comms`, `pg-notes`, `pg-content`, and `pg` for general commands (`discuss`, `analyze-doc`, `improve-prompt`, `mock-interview`, `new-command`). Commands are renamed from `/pg:<name>` to `/<family>:<name>`, for example `/pg-dev:spec`; the agents are `pg-dev:reviewer` and `pg-dev:eval-analyst`. All plugins share one version.

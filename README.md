@@ -73,7 +73,7 @@ flowchart TD
 
 | Stage | Command | What happens | Leaves behind | Backlog status |
 |---|---|---|---|---|
-| Set up | `/pg-dev:init` | Adds `.pg/`, the workflow docs, standards and the check command to `CLAUDE.md`. Asks before creating anything. | `.pg/`, `docs/`, a `CLAUDE.md` section | |
+| Set up | `/pg-dev:init` | Adds `.pg/`, the workflow docs, standards and the check command to `CLAUDE.md`. Asks before creating anything. In a project set up before 0.22.0 it offers to rename the old `/pg:<name>` commands in the copied docs. | `.pg/`, `docs/`, a `CLAUDE.md` section | |
 | Spec | `/pg-dev:spec <what>` | Reads the backlog, ADRs and code, drafts the spec, asks at most five questions with recommended answers, writes acceptance criteria as Given / When / Then. Creates the branch `feat/F-xx-<name>`. | `spec.md`, commit `docs(F-xx): add spec` | `todo` → `spec` |
 | Research (optional) | `/pg-dev:research F-xx` | Read-only look at the area the feature touches: what exists, what to reuse, what is risky, with file references. | `research.md` | |
 | Plan | `/pg-dev:plan F-xx` | Designs against the standards and ADRs, splits the work into steps of 15 to 60 minutes, each naming its tests first, and maps every acceptance criterion to a step. | `plan.md`, commit `docs(F-xx): add plan` | `spec` → `building` |
@@ -140,7 +140,7 @@ Development: the spec-first, test-first workflow, audits, evals, release and dep
 
 | Command | What it does |
 |---|---|
-| `/pg-dev:init` | Sets up a repository: `.pg/`, workflow, backlog, ADR and feature templates, baseline standards, the check command in `CLAUDE.md`. `--minimal` for a time-boxed task. |
+| `/pg-dev:init` | Sets up a repository: `.pg/`, workflow, backlog, ADR and feature templates, baseline standards, the check command in `CLAUDE.md`. `--minimal` for a time-boxed task. Run again in a project set up before 0.22.0 to list the old `/pg:<name>` commands in its copied docs and, after your yes, rename them to the family names; feature history stays as written. |
 | `/pg-dev:spec` | Interview, then a one-page spec with testable acceptance criteria. |
 | `/pg-dev:plan` | Research, then a plan of red/green steps, each naming its tests first. |
 | `/pg-dev:research` | Read-only investigation of a question or a feature's area: what exists, what to reuse, what is risky, with file references. For a feature it writes `research.md`, which `/pg-dev:plan` starts from. |

@@ -1,6 +1,6 @@
 {
   "name": "pg",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "description": "General commands that fit no family: talk a task through, analyse a document, improve a prompt, rehearse an interview, add a command to this toolkit.",
   "author": {
     "name": "Przemysław Golec"
