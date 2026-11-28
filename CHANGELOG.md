@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.22.0 (2026-11-28)
+
 - All plugins: the single `pg` plugin is split into seven family plugins you install separately: `pg-dev` (the spec-first workflow, audits, evals, release, deploy, plus the agents, hooks and templates), `pg-idea`, `pg-sales`, `pg-comms`, `pg-notes`, `pg-content`, and `pg` for general commands (`discuss`, `analyze-doc`, `improve-prompt`, `mock-interview`, `new-command`). Commands are renamed from `/pg:<name>` to `/<family>:<name>`, for example `/pg-dev:spec`; the agents are `pg-dev:reviewer` and `pg-dev:eval-analyst`. All plugins share one version.
 - All plugins: a skill offers a command of another family only when that family is installed.
 - pg-dev: the README explains the workflow from spec to ship, with a diagram, a table of what each stage does and leaves behind, and the other paths (quick, ADR, evals, a whole PRD).
