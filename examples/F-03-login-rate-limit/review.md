@@ -1,7 +1,7 @@
 # F-03. Review
 
 - Range: `main...feat/F-03-login-rate-limit` at `4e1c9a2`
-- Reviewer: `pg:reviewer` agent, fresh context
+- Reviewer: `pg-dev:reviewer` agent, fresh context
 - Unconfirmed findings dropped: 1 (a claimed race between `check` and `fail`; the handler is sequential per request and the cache is synchronous)
 
 ## Findings

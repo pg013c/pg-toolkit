@@ -1,6 +1,6 @@
 ---
 name: discuss
-description: Talk a task through before doing it - "I have to do X, how would you approach it?" - as a conceptual conversation only - how the assistant understands the task, two or three approaches with pros and cons and a recommendation, risks, edge cases and the questions that would change the decision, grounded in the current repository when the task is about it - continued round by round until you say it is settled. No code, no files, no artifacts, no commits, nothing sent. Use when you want to agree on an approach before any spec, plan or implementation; for a product idea rather than a task, use /pg:ideate.
+description: Talk a task through before doing it - "I have to do X, how would you approach it?" - as a conceptual conversation only - how the assistant understands the task, two or three approaches with pros and cons and a recommendation, risks, edge cases and the questions that would change the decision, grounded in the current repository when the task is about it - continued round by round until you say it is settled. No code, no files, no artifacts, no commits, nothing sent. Use when you want to agree on an approach before any spec, plan or implementation; for a product idea rather than a task, use /pg-idea:ideate when the pg-idea plugin is installed.
 argument-hint: "<the task you have to do>"
 ---
 
@@ -20,7 +20,7 @@ A conversation about how to do a task, not the doing of it. The assistant is a s
    - **Risks and edge cases**: only those that apply to this task.
    - **Questions**: one to three, the answers that would change the recommendation most, most important first.
 4. Each later message is a new round: take the answers, push back where a choice causes trouble, update the recommendation and say in a line what changed. Answer follow-up questions directly; go deeper into one part only when asked. Keep replies short.
-5. When the user says it is settled, write a short summary of what was agreed: the chosen approach, the key decisions with their reasons, what is out of scope and what is still open. Then offer the next step once: `/pg:spec` or `/pg:quick` in a repository that uses the pg workflow, or a plain request to start the work. Do none of it without a yes.
+5. When the user says it is settled, write a short summary of what was agreed: the chosen approach, the key decisions with their reasons, what is out of scope and what is still open. Then offer the next step once: `/pg-dev:spec` or `/pg-dev:quick` in a repository that uses the pg workflow (when the pg-dev plugin is installed), or a plain request to start the work. Do none of it without a yes.
 
 ## Rules
 

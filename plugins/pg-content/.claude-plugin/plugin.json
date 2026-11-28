@@ -1,0 +1,16 @@
+{
+  "name": "pg-content",
+  "version": "0.22.0",
+  "description": "Material for an audience: presentations, workshops and a brand design system with screen mockups.",
+  "author": {
+    "name": "Przemysław Golec"
+  },
+  "homepage": "https://github.com/pg013c/pg-toolkit",
+  "repository": "https://github.com/pg013c/pg-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "presentations",
+    "workshops",
+    "design"
+  ]
+}

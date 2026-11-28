@@ -1,0 +1,16 @@
+{
+  "name": "pg-idea",
+  "version": "0.22.0",
+  "description": "Think ideas through before anything is built: critique, brainstorm, products from a problem, a build-ready PRD and idea notes.",
+  "author": {
+    "name": "Przemysław Golec"
+  },
+  "homepage": "https://github.com/pg013c/pg-toolkit",
+  "repository": "https://github.com/pg013c/pg-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "ideas",
+    "brainstorm",
+    "prd"
+  ]
+}

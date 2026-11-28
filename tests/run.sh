@@ -4,7 +4,7 @@
 set -uo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
-export PLUGIN_ROOT="$here/../plugins/pg"
+export PLUGIN_ROOT="$here/../plugins/pg-dev"
 passed=0
 failed=0
 

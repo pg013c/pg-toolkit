@@ -1,0 +1,16 @@
+{
+  "name": "pg-comms",
+  "version": "0.22.0",
+  "description": "Messages with people: triage Slack threads, draft replies and work through an inbox one item at a time.",
+  "author": {
+    "name": "Przemysław Golec"
+  },
+  "homepage": "https://github.com/pg013c/pg-toolkit",
+  "repository": "https://github.com/pg013c/pg-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "slack",
+    "email",
+    "inbox"
+  ]
+}

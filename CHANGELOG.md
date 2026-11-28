@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.22.0 (2026-11-28)
+
+- All plugins: the single `pg` plugin is split into seven family plugins you install separately: `pg-dev` (the spec-first workflow, audits, evals, release, deploy, plus the agents, hooks and templates), `pg-idea`, `pg-sales`, `pg-comms`, `pg-notes`, `pg-content`, and `pg` for general commands (`discuss`, `analyze-doc`, `improve-prompt`, `mock-interview`, `new-command`). Commands are renamed from `/pg:<name>` to `/<family>:<name>`, for example `/pg-dev:spec`; the agents are `pg-dev:reviewer` and `pg-dev:eval-analyst`. All plugins share one version.
+- All plugins: a skill offers a command of another family only when that family is installed.
+- pg-dev: the README explains the workflow from spec to ship, with a diagram, a table of what each stage does and leaves behind, and the other paths (quick, ADR, evals, a whole PRD).
+- pg: `/pg:new-command` picks the family for each new command by the Families rules in `CLAUDE.md`, puts it in `pg` when none fits, and proposes a new family (a new plugin) only when at least three commands share it and you say yes.
+
+After updating: run `claude plugin marketplace update pg-toolkit`, then install the families you use, for example `claude plugin install pg-dev@pg-toolkit` (needed for the workflow, the hooks and `.pg/` projects); `pg` alone now holds only the general commands. Replace `/pg:<name>` with `/<family>:<name>` wherever you call commands by name: your `CLAUDE.md` files, scheduled tasks, scripts and notes. Projects set up with `/pg:init` need no change.
+
 ## 0.21.0 (2026-11-28)
 
 - `/pg:offer`: reads the website or description of your own offer and writes `offer.md` with its value, proof, weak spots, pricing hints and ICP hypotheses; the first of four chained prospecting commands.
