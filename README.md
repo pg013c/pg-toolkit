@@ -26,7 +26,7 @@ claude plugin marketplace add <path to your clone>
 claude plugin install pg@pg-toolkit
 ```
 
-Check it: `claude plugin details pg@pg-toolkit` lists 43 skills, 2 agents and 2 hooks.
+Check it: `claude plugin details pg@pg-toolkit` lists 44 skills, 2 agents and 2 hooks.
 
 Update an install from GitHub: `claude plugin marketplace update pg-toolkit`, then `claude plugin update pg@pg-toolkit`. Remove: `claude plugin uninstall pg@pg-toolkit`.
 
@@ -121,6 +121,7 @@ The skills run the project's **check command** from `CLAUDE.md` (for example `ma
 | `/pg:problem-to-app` | Starts from a problem or an area of life and proposes three products that could solve it, each in a different form (mobile, web, AI assistant, bot and more), with users, MVP, how it earns, competitors and risk, plus a recommended pick. Later rounds give more, expand one or save it with `/pg:idea-note`. Writes nothing. |
 | `/pg:offer` | First of four prospecting steps: reads the website of your own service or product (or a description) and writes `offer.md` with what is sold, the value in the buyer's words, proof, weak spots of the page, pricing hints and two or three ICP hypotheses. Proposes `/pg:icp`. Sends nothing. |
 | `/pg:icp` | Second prospecting step: picks one segment from `offer.md` with you and writes `icp.md` with the company profile, decision maker and problem, buying signals, exclusions, the recommended channel and a legal risk table per country and channel (not legal advice). Proposes `/pg:leads`. |
+| `/pg:leads` | Third prospecting step: finds companies with a buying signal, then the right person, in public sources only (no scraping, no paid data), and writes `leads.md` with sourced signals and contacts, a fit score and a risk flag, skipping suppressed and earlier leads. `--count`, `--channel`. Proposes `/pg:outreach`. |
 | `/pg:build` | Builds a whole PRD (`--autopilot` answers the gates itself, recording every decision): splits it into features, then takes each one through spec, plan, tdd, review and ship, every stage in its own Sonnet subagent. You approve the split, each spec, each plan and each review triage; pushing waits for your yes. |
 | `/pg:prd` | Turns an idea, and any notes, code or old documents about it, into a build-ready PRD/BRD for a coding agent through an iterative interview: checks six areas, points out bottlenecks, proposes options with a recommendation and ends every reply with a readiness percentage. On your command writes the document in one markdown block. Writes nothing without your yes. |
 | `/pg:improve-prompt` | Rewrites a prompt as a prompt engineer so a model understands it without guessing: goal, context, structure, constraints, output format and definition of done. Returns the improved prompt in one copyable block with what changed and why, refined in later rounds. Writes nothing. |
