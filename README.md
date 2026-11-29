@@ -182,6 +182,7 @@ A Linux server you run over SSH. Server facts live in the project's `docs/ops.md
 | `/pg-vps:health` | Health report, each check red, amber or green: disk, inodes, memory, load, suspicious processes, containers, HTTP per host, certificates, updates, reboot, system support, backup age, public ports against the allowed list, SSH logins. `--brief` for a daily scheduled run, `--save` writes it to `docs/reports/`. Read-only. |
 | `/pg-vps:security-scan` | Security audit: exposed ports and compose `ports:`, firewall against what the container runtime publishes, SSH, brute-force blocking, weak passwords judged on the server without printing them, risky database roles, signs of compromise, untagged images, system version. Findings ranked with evidence and a fix. Read-only. |
 | `/pg-vps:prune` | Frees disk space: build cache, unused images, stopped containers, dangling volumes, container logs, journal, package cache, old kernels. Dry run with the space each frees first, then a yes per category and a typed confirmation per volume. |
+| `/pg-vps:backup` | Backups with restic and an rclone remote: `setup` installs a script that dumps every database, a systemd timer, retention and an optional success ping, after showing every file; `status` shows snapshot age and size per database and what is not covered; `run` backs up now; `pull` copies the latest dumps to this machine. |
 
 ### `pg-idea`
 

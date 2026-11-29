@@ -7,6 +7,7 @@
 - pg-vps: `/pg-vps:health` rates the server red, amber or green on disk, memory, load, processes, containers, hosts, certificates, updates, support, backups, ports and SSH; `--brief` for a daily scheduled run.
 - pg-vps: `/pg-vps:security-scan` audits exposure, firewall, SSH, weak passwords (never printed), database roles, signs of compromise and images, with ranked findings and fixes; read-only.
 - pg-vps: `/pg-vps:prune` frees disk space by category after a dry run, with a yes per category and a typed confirmation for every volume.
+- pg-vps: `/pg-vps:backup` sets up (`setup`), checks (`status`), runs (`run`) and copies (`pull`) restic backups of every database and chosen paths; the backup runs on the server on its own timer.
 
 ## 0.24.0 (2026-11-29)
 
