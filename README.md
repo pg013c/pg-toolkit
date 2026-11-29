@@ -169,6 +169,7 @@ A running app, checked the way its users use it.
 | Command | What it does |
 |---|---|
 | `/pg-test:setup` | Sets up `docs/scenarios/` in a project: a README with the scenario format (id, role, account, preconditions, steps, expected result, priority, read-only or writes-data) and a `roles.md` with the app's roles, an account for each and the environments scenarios may run in, read from the code and seed data. Writes after your yes. |
+| `/pg-test:generate` | Writes scenarios per role from the routes, endpoints, access rules and seed data: happy paths, denials between roles and edge cases, after you approve a coverage map. Updates existing scenarios by id and flags where the code disagrees with the docs. |
 
 ### `pg-idea`
 
