@@ -8,6 +8,7 @@
 - pg-vps: `/pg-vps:inventory` diffs the server against `docs/server.md` and `docs/ops.md` and updates the docs after a yes.
 - pg-vps: `/pg-vps:updates` reviews packages, the system release, image versions and drift, and plans the updates in a safe order; applies nothing.
 - pg-vps: `/pg-vps:logs` answers a question such as "why does the API return 502" from the logs, with grouped errors, spikes and suspicious patterns; read-only.
+- pg-vps: `/pg-vps:monitor-setup` installs server-side checks with alerts on change to a channel you pick, after a yes, and sends a test alert.
 
 ## 0.25.0 (2026-11-29)
 

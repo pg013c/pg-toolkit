@@ -190,6 +190,7 @@ A Linux server you run over SSH. Server facts live in the project's `docs/ops.md
 | `/pg-vps:inventory` | Compares what runs on the server (containers, ports, proxy hosts, certificates, cron jobs, volumes, databases) with `docs/server.md` and `docs/ops.md`: what appeared, disappeared or differs. `--update` edits the docs after a yes. Read-only on the server. |
 | `/pg-vps:updates` | Reviews package updates (security apart), the system release and its end of support, newer image versions and version drift between projects, then plans the updates in a safe order with a backup before each. Applies nothing. |
 | `/pg-vps:logs` | Reads a container's or service's logs for a time range and answers a question about them: groups errors, finds the first occurrence and spikes, flags brute force, shell commands through a database and 5xx bursts. Read-only. |
+| `/pg-vps:monitor-setup` | Sets up monitoring that runs on the server without an agent (a check script on a timer or an uptime monitor in a container) for disk, containers, HTTP, CPU, new public ports and certificates, alerting on change to a channel you pick. Installs after a yes and sends a test alert. |
 
 ### `pg-idea`
 
