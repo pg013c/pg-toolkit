@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.24.0 (2026-11-29)
+
 - pg-test: a new family for checking a running app the way its users use it, through test scenarios per user role. Install it with `claude plugin install pg-test@pg-toolkit`.
 - pg-test: `/pg-test:setup` sets up `docs/scenarios/` with the scenario format and a `roles.md` of the app's roles, test accounts and environments, read from the code and seed data.
 - pg-test: `/pg-test:generate` writes scenarios per user role from the code (happy paths, denials between roles, edge cases) after you approve a coverage map, updating existing ones by id.
