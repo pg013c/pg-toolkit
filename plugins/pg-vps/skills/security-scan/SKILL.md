@@ -19,7 +19,7 @@ argument-hint: "[--save]"
    - **Images:** containers running `latest` or an image without a tag, and images far behind their major version.
    - **System:** version and end of support, pending security updates, automatic security updates on or off.
 3. Report the findings ranked critical, high, medium, low, each with: what is wrong, where (host, container, file and line), evidence without secrets, why it matters and the fix (the exact change or the `pg-vps` command that makes it). End with what you could not check.
-4. If you find signs of compromise, say so first, recommend preserving evidence (logs, `docker inspect`, process list, file hashes) before any change, and do not stop, delete or change anything.
+4. If you find signs of compromise, say so first, recommend preserving evidence (logs, `docker inspect`, process list, file hashes) before any change, suggest `/pg-vps:incident`, and do not stop, delete or change anything.
 5. With `--save`, or when asked, write the report to `docs/reports/<YYYY-MM-DD>-security.md`. Never commit it unasked.
 
 ## Rules
