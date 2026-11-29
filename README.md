@@ -191,6 +191,7 @@ A Linux server you run over SSH. Server facts live in the project's `docs/ops.md
 | `/pg-vps:updates` | Reviews package updates (security apart), the system release and its end of support, newer image versions and version drift between projects, then plans the updates in a safe order with a backup before each. Applies nothing. |
 | `/pg-vps:logs` | Reads a container's or service's logs for a time range and answers a question about them: groups errors, finds the first occurrence and spikes, flags brute force, shell commands through a database and 5xx bursts. Read-only. |
 | `/pg-vps:monitor-setup` | Sets up monitoring that runs on the server without an agent (a check script on a timer or an uptime monitor in a container) for disk, containers, HTTP, CPU, new public ports and certificates, alerting on change to a channel you pick. Installs after a yes and sends a test alert. |
+| `/pg-vps:migrate-server` | Moves everything to a new server: a checklist from the old one, provisioning with hardening, one project at a time (fresh backup, restore, compose, proxy host, DNS), verification, and switching the old server off only at the end. Every server or DNS change waits for a yes. |
 
 ### `pg-idea`
 

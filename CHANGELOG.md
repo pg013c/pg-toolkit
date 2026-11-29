@@ -9,6 +9,7 @@
 - pg-vps: `/pg-vps:updates` reviews packages, the system release, image versions and drift, and plans the updates in a safe order; applies nothing.
 - pg-vps: `/pg-vps:logs` answers a question such as "why does the API return 502" from the logs, with grouped errors, spikes and suspicious patterns; read-only.
 - pg-vps: `/pg-vps:monitor-setup` installs server-side checks with alerts on change to a channel you pick, after a yes, and sends a test alert.
+- pg-vps: `/pg-vps:migrate-server` moves projects to a new server one at a time with a resumable migration log, keeping the old server until the end.
 
 ## 0.25.0 (2026-11-29)
 
