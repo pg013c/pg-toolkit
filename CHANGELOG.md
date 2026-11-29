@@ -5,6 +5,7 @@
 - pg-vps: a new family for looking after a Linux server you reach over SSH: recon, health, security, cleanup, backups and restore tests. Install it with `claude plugin install pg-vps@pg-toolkit`.
 - pg-vps: `/pg-vps:recon` looks a server over through SSH and, after your yes, writes `docs/ops.md` (alias, projects, allowed ports, backups) and `docs/server.md`; read-only on the server.
 - pg-vps: `/pg-vps:health` rates the server red, amber or green on disk, memory, load, processes, containers, hosts, certificates, updates, support, backups, ports and SSH; `--brief` for a daily scheduled run.
+- pg-vps: `/pg-vps:security-scan` audits exposure, firewall, SSH, weak passwords (never printed), database roles, signs of compromise and images, with ranked findings and fixes; read-only.
 
 ## 0.24.0 (2026-11-29)
 
