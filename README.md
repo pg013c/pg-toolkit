@@ -178,6 +178,7 @@ A Linux server you run over SSH. Server facts live in the project's `docs/ops.md
 
 | Command | What it does |
 |---|---|
+| `/pg-vps:recon` | First look at the server over SSH: system, containers and compose projects, proxy hosts, certificates, public ports, firewall, cron and timers, backups, access. Agrees the allowed public ports with you and after your yes writes `docs/ops.md`, which every `pg-vps` command reads, and `docs/server.md`. Read-only on the server. |
 
 ### `pg-idea`
 
