@@ -181,6 +181,7 @@ A Linux server you run over SSH. Server facts live in the project's `docs/ops.md
 | `/pg-vps:recon` | First look at the server over SSH: system, containers and compose projects, proxy hosts, certificates, public ports, firewall, cron and timers, backups, access. Agrees the allowed public ports with you and after your yes writes `docs/ops.md`, which every `pg-vps` command reads, and `docs/server.md`. Read-only on the server. |
 | `/pg-vps:health` | Health report, each check red, amber or green: disk, inodes, memory, load, suspicious processes, containers, HTTP per host, certificates, updates, reboot, system support, backup age, public ports against the allowed list, SSH logins. `--brief` for a daily scheduled run, `--save` writes it to `docs/reports/`. Read-only. |
 | `/pg-vps:security-scan` | Security audit: exposed ports and compose `ports:`, firewall against what the container runtime publishes, SSH, brute-force blocking, weak passwords judged on the server without printing them, risky database roles, signs of compromise, untagged images, system version. Findings ranked with evidence and a fix. Read-only. |
+| `/pg-vps:prune` | Frees disk space: build cache, unused images, stopped containers, dangling volumes, container logs, journal, package cache, old kernels. Dry run with the space each frees first, then a yes per category and a typed confirmation per volume. |
 
 ### `pg-idea`
 

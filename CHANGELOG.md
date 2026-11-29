@@ -6,6 +6,7 @@
 - pg-vps: `/pg-vps:recon` looks a server over through SSH and, after your yes, writes `docs/ops.md` (alias, projects, allowed ports, backups) and `docs/server.md`; read-only on the server.
 - pg-vps: `/pg-vps:health` rates the server red, amber or green on disk, memory, load, processes, containers, hosts, certificates, updates, support, backups, ports and SSH; `--brief` for a daily scheduled run.
 - pg-vps: `/pg-vps:security-scan` audits exposure, firewall, SSH, weak passwords (never printed), database roles, signs of compromise and images, with ranked findings and fixes; read-only.
+- pg-vps: `/pg-vps:prune` frees disk space by category after a dry run, with a yes per category and a typed confirmation for every volume.
 
 ## 0.24.0 (2026-11-29)
 
