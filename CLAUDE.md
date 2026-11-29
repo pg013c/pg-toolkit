@@ -1,6 +1,6 @@
 # pg-toolkit
 
-A Claude Code marketplace of family plugins: `pg-dev` holds the skills, agents and hooks of a spec-first, test-first workflow; the other families hold skills for testing a running app, ideas, sales, messages, notes and content, and `pg` holds the general ones. Public, MIT.
+A Claude Code marketplace of family plugins: `pg-dev` holds the skills, agents and hooks of a spec-first, test-first workflow; the other families hold skills for testing a running app, looking after a server, ideas, sales, messages, notes and content, and `pg` holds the general ones. Public, MIT.
 
 ## Layout
 
@@ -27,6 +27,7 @@ Every skill belongs to exactly one family, and every family is one plugin. A ski
 
 - `pg-dev`: a code repository - specs, plans, implementation, review, audits, evals, release, deploy, reports on a codebase. Not here: thinking about an idea before there is a repository to change.
 - `pg-test`: a running app checked the way its users use it - test scenarios per user role, generating them from the code, running them in a browser, reports of the runs. Not here: unit tests and TDD while writing code, and model evaluations (both `pg-dev`).
+- `pg-vps`: a Linux server the user runs and reaches over SSH - recon, health, security scan, cleanup, backups and restore tests, incidents, hardening, updates, logs. Not here: deploying a repository by its recipe (`pg-dev`), and checking the app the way its users use it (`pg-test`).
 - `pg-idea`: an idea before anything is built - critique, brainstorm, products from a problem, a PRD, an idea note. Not here: designing or building in a repository.
 - `pg-sales`: selling the user's own services or products - offer, customer profile, leads, outreach. Not here: replying to messages that already arrived.
 - `pg-comms`: messages with people - reading, triaging and replying to threads and inboxes. Not here: material prepared for an audience.

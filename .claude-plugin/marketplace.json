@@ -29,6 +29,13 @@
       "homepage": "https://github.com/pg013c/pg-toolkit"
     },
     {
+      "name": "pg-vps",
+      "description": "Look after a Linux server you run over SSH: recon, health report, security scan, disk cleanup, backups and restore tests, read-only by default and changing nothing without your yes.",
+      "source": "./plugins/pg-vps",
+      "category": "workflow",
+      "homepage": "https://github.com/pg013c/pg-toolkit"
+    },
+    {
       "name": "pg-idea",
       "description": "Think ideas through before anything is built: critique, brainstorm, products from a problem, a build-ready PRD and idea notes.",
       "source": "./plugins/pg-idea",

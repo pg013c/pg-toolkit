@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- pg-vps: a new family for looking after a Linux server you reach over SSH: recon, health, security, cleanup, backups and restore tests. Install it with `claude plugin install pg-vps@pg-toolkit`.
+
 ## 0.24.0 (2026-11-29)
 
 - pg-test: a new family for checking a running app the way its users use it, through test scenarios per user role. Install it with `claude plugin install pg-test@pg-toolkit`.
