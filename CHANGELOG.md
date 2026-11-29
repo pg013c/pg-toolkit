@@ -8,6 +8,7 @@
 - pg-vps: `/pg-vps:security-scan` audits exposure, firewall, SSH, weak passwords (never printed), database roles, signs of compromise and images, with ranked findings and fixes; read-only.
 - pg-vps: `/pg-vps:prune` frees disk space by category after a dry run, with a yes per category and a typed confirmation for every volume.
 - pg-vps: `/pg-vps:backup` sets up (`setup`), checks (`status`), runs (`run`) and copies (`pull`) restic backups of every database and chosen paths; the backup runs on the server on its own timer.
+- pg-vps: `/pg-vps:restore-test` restores one database into a temporary, network-less container, compares tables and row counts with production, cleans up and records the result.
 
 ## 0.24.0 (2026-11-29)
 
