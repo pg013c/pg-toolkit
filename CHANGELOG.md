@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.26.0 (2026-11-29)
+
 - pg-vps: `/pg-vps:incident` preserves evidence first, then builds a timeline, judges the reach and writes an incident report with a runbook; containment only after a yes per step. `/pg-vps:security-scan` suggests it when it finds signs of compromise.
 - pg-vps: `/pg-vps:harden` applies baseline hardening step by step with a diff, an undo and a yes for each, never locking you out.
 - pg-vps: `/pg-vps:project-add` lints a compose file, then deploys the project, its proxy host and certificate, backup and docs entry, each part after a yes.
