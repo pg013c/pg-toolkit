@@ -12,7 +12,7 @@ My Claude Code toolkit, split into family plugins you install separately: the sk
 
 ## Install
 
-The toolkit is a marketplace of seven plugins, one per family (see [Commands](#commands)). Install only the families you use; each works on its own, and a skill offers a command of another family only when that family is installed. The workflow below needs `pg-dev`.
+The toolkit is a marketplace of eight plugins, one per family (see [Commands](#commands)). Install only the families you use; each works on its own, and a skill offers a command of another family only when that family is installed. The workflow below needs `pg-dev`.
 
 From GitHub:
 
@@ -21,7 +21,7 @@ claude plugin marketplace add pg013c/pg-toolkit
 claude plugin install pg-dev@pg-toolkit
 ```
 
-Then any of `pg`, `pg-idea`, `pg-sales`, `pg-comms`, `pg-notes` and `pg-content` the same way, for example `claude plugin install pg-idea@pg-toolkit`. To keep a family to some projects only, turn it on in that project's `.claude/settings.json` under `enabledPlugins` instead of everywhere.
+Then any of `pg`, `pg-test`, `pg-idea`, `pg-sales`, `pg-comms`, `pg-notes` and `pg-content` the same way, for example `claude plugin install pg-idea@pg-toolkit`. To keep a family to some projects only, turn it on in that project's `.claude/settings.json` under `enabledPlugins` instead of everywhere.
 
 From a local clone. The plugins are read straight from the folder, so edits apply in the next new session:
 
@@ -161,6 +161,16 @@ Development: the spec-first, test-first workflow, audits, evals, release and dep
 | `/pg-dev:cleanup` | Lists stale local branches and worktrees with what would be lost, and deletes only what you approve, printing how to restore each branch. |
 | `/pg-dev:build` | Builds a whole PRD (`--autopilot` answers the gates itself, recording every decision): splits it into features, then takes each one through spec, plan, tdd, review and ship, every stage in its own Sonnet subagent. You approve the split, each spec, each plan and each review triage; pushing waits for your yes. |
 | `/pg-dev:deploy` | Deploys the project by a recipe in `docs/deploy.md`: `init` works it out from the project's files and writes it after your yes, `apply` runs preflight, shows the plan and after your yes builds, ships, migrates, clears caches and verifies, asking again before irreversible steps; `add-step` extends the recipe. |
+
+### `pg-test`
+
+A running app, checked the way its users use it.
+
+| Command | What it does |
+|---|---|
+| `/pg-test:setup` | Sets up `docs/scenarios/` in a project: a README with the scenario format (id, role, account, preconditions, steps, expected result, priority, read-only or writes-data) and a `roles.md` with the app's roles, an account for each and the environments scenarios may run in, read from the code and seed data. Writes after your yes. |
+| `/pg-test:generate` | Writes scenarios per role from the routes, endpoints, access rules and seed data: happy paths, denials between roles and edge cases, after you approve a coverage map. Updates existing scenarios by id and flags where the code disagrees with the docs. |
+| `/pg-test:run` | Runs scenarios in a browser (all, a role, ids or a tag) with the accounts in `roles.md`, and writes a dated report with pass, fail, blocked or skipped, observed against expected and screenshots of failures. Write scenarios run only locally; shared environments get read-only ones in a session you signed in to. |
 
 ### `pg-idea`
 

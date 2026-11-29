@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.24.0 (2026-11-29)
+
+- pg-test: a new family for checking a running app the way its users use it, through test scenarios per user role. Install it with `claude plugin install pg-test@pg-toolkit`.
+- pg-test: `/pg-test:setup` sets up `docs/scenarios/` with the scenario format and a `roles.md` of the app's roles, test accounts and environments, read from the code and seed data.
+- pg-test: `/pg-test:generate` writes scenarios per user role from the code (happy paths, denials between roles, edge cases) after you approve a coverage map, updating existing ones by id.
+- pg-test: `/pg-test:run` runs scenarios in a browser and writes a dated report with a result, observed against expected and a screenshot for each failure; data-writing scenarios run only locally.
+
 ## 0.23.0 (2026-11-28)
 
 - pg-dev: `/pg-dev:init` run again in a project set up before 0.22.0 lists the old `/pg:<name>` commands left in the docs it copied (workflow, standards, templates, the `pg workflow` section of `CLAUDE.md`) and, after your yes, renames them to the family names; feature history, ADRs and reports stay as written.

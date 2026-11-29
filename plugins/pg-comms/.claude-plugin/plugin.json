@@ -1,6 +1,6 @@
 {
   "name": "pg-comms",
-  "version": "0.23.0",
+  "version": "0.24.0",
   "description": "Messages with people: triage Slack threads, draft replies and work through an inbox one item at a time.",
   "author": {
     "name": "Przemysław Golec"
