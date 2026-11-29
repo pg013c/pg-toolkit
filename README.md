@@ -187,6 +187,7 @@ A Linux server you run over SSH. Server facts live in the project's `docs/ops.md
 | `/pg-vps:incident` | Triage of a suspected break-in: preserves evidence locally before any change, collects indicators, builds a timeline, judges the reach and writes `docs/incident-<date>-<slug>.md` with a runbook. Containment steps run only after a yes for each. |
 | `/pg-vps:harden` | Baseline hardening one step at a time: SSH by key only, brute-force blocker, firewall that covers container ports, automatic security updates, swap, container log rotation, journal limit, database connection logging. Each step shows the diff and its undo, and waits for a yes; SSH and firewall changes are verified from a second connection. |
 | `/pg-vps:project-add` | Adds a project safely: lints its compose file (no published database ports, secrets in an env file, pinned tags, restart policy, healthchecks, log limits), then after a yes per part starts it, adds its proxy host and certificate, registers it in backups and health checks and records it in `docs/ops.md`. |
+| `/pg-vps:inventory` | Compares what runs on the server (containers, ports, proxy hosts, certificates, cron jobs, volumes, databases) with `docs/server.md` and `docs/ops.md`: what appeared, disappeared or differs. `--update` edits the docs after a yes. Read-only on the server. |
 
 ### `pg-idea`
 
