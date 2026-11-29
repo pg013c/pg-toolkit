@@ -1,6 +1,6 @@
 {
   "name": "pg-notes",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "description": "A personal notes repository: save notes from a conversation, sort its inbox, write progress notes and keep a project archive.",
   "author": {
     "name": "Przemysław Golec"
