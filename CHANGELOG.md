@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- pg-vps: `/pg-vps:incident` preserves evidence first, then builds a timeline, judges the reach and writes an incident report with a runbook; containment only after a yes per step. `/pg-vps:security-scan` suggests it when it finds signs of compromise.
+
 ## 0.25.0 (2026-11-29)
 
 - pg-vps: a new family for looking after a Linux server you reach over SSH: recon, health, security, cleanup, backups and restore tests. Install it with `claude plugin install pg-vps@pg-toolkit`.
