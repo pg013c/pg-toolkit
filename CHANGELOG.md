@@ -6,6 +6,7 @@
 - pg-vps: `/pg-vps:harden` applies baseline hardening step by step with a diff, an undo and a yes for each, never locking you out.
 - pg-vps: `/pg-vps:project-add` lints a compose file, then deploys the project, its proxy host and certificate, backup and docs entry, each part after a yes.
 - pg-vps: `/pg-vps:inventory` diffs the server against `docs/server.md` and `docs/ops.md` and updates the docs after a yes.
+- pg-vps: `/pg-vps:updates` reviews packages, the system release, image versions and drift, and plans the updates in a safe order; applies nothing.
 
 ## 0.25.0 (2026-11-29)
 
