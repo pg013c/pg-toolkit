@@ -1,6 +1,6 @@
 {
   "name": "pg-vps",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "description": "Look after a Linux server you run over SSH: recon, health report, security scan, disk cleanup, backups and restore tests, read-only by default and changing nothing without your yes.",
   "author": {
     "name": "Przemysław Golec"
