@@ -22,6 +22,13 @@
       "homepage": "https://github.com/pg013c/pg-toolkit"
     },
     {
+      "name": "pg-test",
+      "description": "Test a running app the way its users use it: scenarios per user role, generated from the code, run in a browser, with a report of every run.",
+      "source": "./plugins/pg-test",
+      "category": "workflow",
+      "homepage": "https://github.com/pg013c/pg-toolkit"
+    },
+    {
       "name": "pg-idea",
       "description": "Think ideas through before anything is built: critique, brainstorm, products from a problem, a build-ready PRD and idea notes.",
       "source": "./plugins/pg-idea",

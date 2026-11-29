@@ -1,0 +1,17 @@
+{
+  "name": "pg-test",
+  "version": "0.23.0",
+  "description": "Test a running app the way its users use it: scenarios per user role, generated from the code, run in a browser, with a report of every run.",
+  "author": {
+    "name": "Przemysław Golec"
+  },
+  "homepage": "https://github.com/pg013c/pg-toolkit",
+  "repository": "https://github.com/pg013c/pg-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "testing",
+    "scenarios",
+    "e2e",
+    "browser"
+  ]
+}
