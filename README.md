@@ -185,6 +185,7 @@ A Linux server you run over SSH. Server facts live in the project's `docs/ops.md
 | `/pg-vps:backup` | Backups with restic and an rclone remote: `setup` installs a script that dumps every database, a systemd timer, retention and an optional success ping, after showing every file; `status` shows snapshot age and size per database and what is not covered; `run` backs up now; `pull` copies the latest dumps to this machine. |
 | `/pg-vps:restore-test` | Restores one database from the latest backup into a temporary container with no network, compares tables and row counts with production, removes the container and records the result in `docs/ops.md`. |
 | `/pg-vps:incident` | Triage of a suspected break-in: preserves evidence locally before any change, collects indicators, builds a timeline, judges the reach and writes `docs/incident-<date>-<slug>.md` with a runbook. Containment steps run only after a yes for each. |
+| `/pg-vps:harden` | Baseline hardening one step at a time: SSH by key only, brute-force blocker, firewall that covers container ports, automatic security updates, swap, container log rotation, journal limit, database connection logging. Each step shows the diff and its undo, and waits for a yes; SSH and firewall changes are verified from a second connection. |
 
 ### `pg-idea`
 
