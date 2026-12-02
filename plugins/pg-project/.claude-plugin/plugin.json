@@ -1,6 +1,6 @@
 {
   "name": "pg-project",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "description": "Set up one folder per project that holds its code repositories, docs and side work, with a map in CLAUDE.md of every component, who owns it, who may see it, people, channels and where to find what.",
   "author": {
     "name": "Przemysław Golec"
