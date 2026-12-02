@@ -12,7 +12,7 @@ My Claude Code toolkit, split into family plugins you install separately: the sk
 
 ## Install
 
-The toolkit is a marketplace of nine plugins, one per family (see [Commands](#commands)). Install only the families you use; each works on its own, and a skill offers a command of another family only when that family is installed. The workflow below needs `pg-dev`.
+The toolkit is a marketplace of ten plugins, one per family (see [Commands](#commands)). Install only the families you use; each works on its own, and a skill offers a command of another family only when that family is installed. The workflow below needs `pg-dev`.
 
 From GitHub:
 
@@ -21,7 +21,7 @@ claude plugin marketplace add pg013c/pg-toolkit
 claude plugin install pg-dev@pg-toolkit
 ```
 
-Then any of `pg`, `pg-test`, `pg-vps`, `pg-idea`, `pg-sales`, `pg-comms`, `pg-notes` and `pg-content` the same way, for example `claude plugin install pg-idea@pg-toolkit`. To keep a family to some projects only, turn it on in that project's `.claude/settings.json` under `enabledPlugins` instead of everywhere.
+Then any of `pg`, `pg-test`, `pg-vps`, `pg-project`, `pg-idea`, `pg-sales`, `pg-comms`, `pg-notes` and `pg-content` the same way, for example `claude plugin install pg-idea@pg-toolkit`. To keep a family to some projects only, turn it on in that project's `.claude/settings.json` under `enabledPlugins` instead of everywhere.
 
 From a local clone. The plugins are read straight from the folder, so edits apply in the next new session:
 
@@ -192,6 +192,16 @@ A Linux server you run over SSH. Server facts live in the project's `docs/ops.md
 | `/pg-vps:logs` | Reads a container's or service's logs for a time range and answers a question about them: groups errors, finds the first occurrence and spikes, flags brute force, shell commands through a database and 5xx bursts. Read-only. |
 | `/pg-vps:monitor-setup` | Sets up monitoring that runs on the server without an agent (a check script on a timer or an uptime monitor in a container) for disk, containers, HTTP, CPU, new public ports and certificates, alerting on change to a channel you pick. Installs after a yes and sends a test alert. |
 | `/pg-vps:migrate-server` | Moves everything to a new server: a checklist from the old one, provisioning with hardening, one project at a time (fresh backup, restore, compose, proxy host, DNS), verification, and switching the old server off only at the end. Every server or DNS change waits for a yes. |
+
+### `pg-project`
+
+One folder per project, holding its code repositories, docs and side work, with a map in its top `CLAUDE.md` that tells the assistant what each component is, who owns it, who may see it, who the people and channels are and where to find what.
+
+| Command | What it does |
+|---|---|
+| `/pg-project:bootstrap` | Sets up one folder for a whole project, or tidies an existing one: looks at what is there without changing anything, interviews you about people, channels (shared or internal), repositories, docs and side work, then after one yes clones the repositories, creates the folders and writes the top `CLAUDE.md` with the map of components, owners, visibility, dependencies, confidentiality rules, people, channels and where to find what. Never pushes or sends. |
+| `/pg-project:add` | Adds one thing to a project set up by `bootstrap`: a repository (cloned), a side folder, a docs archive, a person, a channel or a link, asking only for what the map needs and applying the change after your yes. |
+| `/pg-project:check` | Compares the map with the disk: missing or unlisted folders, remotes that differ, internal components with a remote, uncommitted or unpushed work, missing owners or visibility, broken paths and unknown channels, ranked by severity. Fixes only the map, after your yes. Read-only towards repositories. |
 
 ### `pg-idea`
 
