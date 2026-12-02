@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- pg-project: a new family for one folder per project that holds its code repositories, docs and side work, with a map of every component, its owner and visibility, people, channels and where to find what in the folder's top `CLAUDE.md`. Install it with `claude plugin install pg-project@pg-toolkit`.
+
 ## 0.26.0 (2026-11-29)
 
 - pg-vps: `/pg-vps:incident` preserves evidence first, then builds a timeline, judges the reach and writes an incident report with a runbook; containment only after a yes per step. `/pg-vps:security-scan` suggests it when it finds signs of compromise.

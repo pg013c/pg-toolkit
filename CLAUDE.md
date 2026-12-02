@@ -1,6 +1,6 @@
 # pg-toolkit
 
-A Claude Code marketplace of family plugins: `pg-dev` holds the skills, agents and hooks of a spec-first, test-first workflow; the other families hold skills for testing a running app, looking after a server, ideas, sales, messages, notes and content, and `pg` holds the general ones. Public, MIT.
+A Claude Code marketplace of family plugins: `pg-dev` holds the skills, agents and hooks of a spec-first, test-first workflow; the other families hold skills for testing a running app, looking after a server, setting up a project's workspace, ideas, sales, messages, notes and content, and `pg` holds the general ones. Public, MIT.
 
 ## Layout
 
@@ -31,6 +31,7 @@ Every skill belongs to exactly one family, and every family is one plugin. A ski
 - `pg-idea`: an idea before anything is built - critique, brainstorm, products from a problem, a PRD, an idea note. Not here: designing or building in a repository.
 - `pg-sales`: selling the user's own services or products - offer, customer profile, leads, outreach. Not here: replying to messages that already arrived.
 - `pg-comms`: messages with people - reading, triaging and replying to threads and inboxes. Not here: material prepared for an audience.
+- `pg-project`: the folder that holds one project as a whole - its code repositories, docs and side work as components, and the map in its top `CLAUDE.md` of who owns each, who may see it, people, channels and where to find what. Not here: work inside one code repository (`pg-dev`), and the private archive of a project's shared documents (`pg-notes`).
 - `pg-notes`: the user's notes repository and private archives - saving, sorting, progress notes. Not here: notes that belong in a project's own docs written by a `pg-dev` skill.
 - `pg-content`: material for an audience - presentations, workshops, brand design and mockups. Not here: replies to a message.
 - `pg`: general commands that fit no family, or would fit several equally, and commands about this toolkit itself. Not here: anything a family above clearly owns.

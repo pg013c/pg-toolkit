@@ -69,6 +69,13 @@
       "source": "./plugins/pg-content",
       "category": "workflow",
       "homepage": "https://github.com/pg013c/pg-toolkit"
+    },
+    {
+      "name": "pg-project",
+      "description": "One folder per project: set it up, add components and check that its map in CLAUDE.md matches what is on disk - repositories, docs, side work, people, channels and who may see what.",
+      "source": "./plugins/pg-project",
+      "category": "workflow",
+      "homepage": "https://github.com/pg013c/pg-toolkit"
     }
   ]
 }
