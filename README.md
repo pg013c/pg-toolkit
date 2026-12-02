@@ -201,6 +201,7 @@ One folder per project, holding its code repositories, docs and side work, with 
 |---|---|
 | `/pg-project:bootstrap` | Sets up one folder for a whole project, or tidies an existing one: looks at what is there without changing anything, interviews you about people, channels (shared or internal), repositories, docs and side work, then after one yes clones the repositories, creates the folders and writes the top `CLAUDE.md` with the map of components, owners, visibility, dependencies, confidentiality rules, people, channels and where to find what. Never pushes or sends. |
 | `/pg-project:add` | Adds one thing to a project set up by `bootstrap`: a repository (cloned), a side folder, a docs archive, a person, a channel or a link, asking only for what the map needs and applying the change after your yes. |
+| `/pg-project:check` | Compares the map with the disk: missing or unlisted folders, remotes that differ, internal components with a remote, uncommitted or unpushed work, missing owners or visibility, broken paths and unknown channels, ranked by severity. Fixes only the map, after your yes. Read-only towards repositories. |
 
 ### `pg-idea`
 
