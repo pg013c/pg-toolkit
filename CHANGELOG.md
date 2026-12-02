@@ -3,6 +3,7 @@
 ## Unreleased
 
 - pg-project: a new family for one folder per project that holds its code repositories, docs and side work, with a map of every component, its owner and visibility, people, channels and where to find what in the folder's top `CLAUDE.md`. Install it with `claude plugin install pg-project@pg-toolkit`.
+- pg-project: `/pg-project:bootstrap` sets up a project folder from what is already there and a short interview, clones its repositories, creates its docs and side folders, and writes the map in its top `CLAUDE.md` after one yes.
 
 ## 0.26.0 (2026-11-29)
 

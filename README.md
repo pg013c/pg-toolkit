@@ -199,6 +199,7 @@ One folder per project, holding its code repositories, docs and side work, with 
 
 | Command | What it does |
 |---|---|
+| `/pg-project:bootstrap` | Sets up one folder for a whole project, or tidies an existing one: looks at what is there without changing anything, interviews you about people, channels (shared or internal), repositories, docs and side work, then after one yes clones the repositories, creates the folders and writes the top `CLAUDE.md` with the map of components, owners, visibility, dependencies, confidentiality rules, people, channels and where to find what. Never pushes or sends. |
 
 ### `pg-idea`
 
