@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- pg-dev: `/pg-dev:autopilot` takes a feature with an approved spec to an open pull request without asking - plan, tdd, review, its own triage and ship - recording every decision it took and never merging.
+
 ## 0.27.0 (2026-12-02)
 
 - pg-project: a new family for one folder per project that holds its code repositories, docs and side work, with a map of every component, its owner and visibility, people, channels and where to find what in the folder's top `CLAUDE.md`. Install it with `claude plugin install pg-project@pg-toolkit`.

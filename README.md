@@ -30,7 +30,7 @@ claude plugin marketplace add <path to your clone>
 claude plugin install pg-dev@pg-toolkit
 ```
 
-Check it: `claude plugin details pg-dev@pg-toolkit` lists 21 skills, 2 agents and 2 hooks.
+Check it: `claude plugin details pg-dev@pg-toolkit` lists 22 skills, 2 agents and 2 hooks.
 
 Update an install from GitHub: `claude plugin marketplace update pg-toolkit`, then `claude plugin update <plugin>@pg-toolkit` for each installed plugin. Remove: `claude plugin uninstall <plugin>@pg-toolkit`. All plugins share one version.
 
@@ -90,6 +90,7 @@ flowchart TD
 - **A hard-to-reverse decision** (a new dependency, service or protocol, a changed standard): `/pg-dev:adr` before the code that depends on it.
 - **A change to a prompt, tool schema, retrieval or model:** `/pg-dev:eval-run F-xx` before the review.
 - **A whole PRD:** `/pg-dev:build` splits it into features and takes each one through spec, plan, tdd, review and ship, still stopping at your gates (or answering them itself with `--autopilot`, recording every decision).
+- **Hands off after the spec:** `/pg-dev:autopilot F-xx` takes a feature with an approved spec through plan, tdd, review, its own triage and ship to an open pull request without asking, recording every decision it took, and speaks only when it stops or the pull request is ready.
 - **Before merging someone else's work:** `/pg-dev:audit-branch` or `/pg-dev:pr-review`; in CI, `/pg-dev:release-gate`.
 
 ## Example
@@ -160,6 +161,7 @@ Development: the spec-first, test-first workflow, audits, evals, release and dep
 | `/pg-dev:report` | A report for a reader who does not read code, grounded in the code, docs and history, in plain language, with every claim tied to an entry in a separate evidence file a developer can check. |
 | `/pg-dev:cleanup` | Lists stale local branches and worktrees with what would be lost, and deletes only what you approve, printing how to restore each branch. |
 | `/pg-dev:build` | Builds a whole PRD (`--autopilot` answers the gates itself, recording every decision): splits it into features, then takes each one through spec, plan, tdd, review and ship, every stage in its own Sonnet subagent. You approve the split, each spec, each plan and each review triage; pushing waits for your yes. |
+| `/pg-dev:autopilot` | Takes one feature whose spec you approved to an open pull request without asking: plan if missing, every tdd step, review, its own triage of the findings, ship, push and pull request. Records each decision it took in `plan.md`, `review.md` and the pull request, stops on anything outside the workflow or needing an ADR, and never merges. |
 | `/pg-dev:deploy` | Deploys the project by a recipe in `docs/deploy.md`: `init` works it out from the project's files and writes it after your yes, `apply` runs preflight, shows the plan and after your yes builds, ships, migrates, clears caches and verifies, asking again before irreversible steps; `add-step` extends the recipe. |
 
 ### `pg-test`
