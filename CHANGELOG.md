@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.28.0 (2026-12-18)
+
 - pg-dev: `/pg-dev:autopilot` takes a feature with an approved spec to an open pull request without asking - plan, tdd, review, its own triage and ship - recording every decision it took and never merging.
 - pg: `/pg:orchestrate` turns a session into a coordinator that specifies each topic you give it, has a Sonnet sub-session implement it, answers the sub-session's questions and checks the result, and speaks only when it needs you or a topic is done.
 
